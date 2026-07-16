@@ -8,8 +8,8 @@ from sklearn.preprocessing import MinMaxScaler
 import json
 import numpy as np
 
-GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
-SLACK_WEBHOOK_API_KEY = st.secrets["SLACK_WEBHOOK_API_KEY"]
+GROQ_API_KEY = st.secrets.get("GROQ_API_KEY", os.environ.get("GROQ_API_KEY", ""))
+SLACK_WEBHOOK_API_KEY = st.secrets.get("SLACK_WEBHOOK_API_KEY", os.environ.get("SLACK_WEBHOOK_API_KEY", ""))
 
 # ─── Language labels ───
 L = {
