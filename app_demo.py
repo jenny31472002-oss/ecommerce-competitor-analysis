@@ -315,7 +315,7 @@ If the user's requirements above are not empty, prioritize them and tailor the s
 """
 
     try:
-        api_key = st.secrets.get("GROQ_API_KEY", "")
+        api_key = st.secrets.get("GROQ_API_KEY", os.environ.get("GROQ_API_KEY", ""))
         if not api_key:
             raise ValueError("GROQ_API_KEY not configured")
         client = groq.Groq(api_key=api_key)
