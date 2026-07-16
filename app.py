@@ -9,8 +9,18 @@ import json
 import os
 import numpy as np
 
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY", st.secrets.get("GROQ_API_KEY", ""))
-SLACK_WEBHOOK_API_KEY = os.environ.get("SLACK_WEBHOOK_API_KEY", st.secrets.get("SLACK_WEBHOOK_API_KEY", ""))
+# ─── Safe secret getter for Render (no secrets.toml) ───
+def _get_secret(key: str, default: str = "") -> str:
+    val = os.environ.get(key)
+    if val:
+        return val
+    try:
+        return st.secrets.get(key, default)
+    except Exception:
+        return default
+
+GROQ_API_KEY = _get_secret("GROQ_API_KEY")
+SLACK_WEBHOOK_API_KEY = _get_secret("SLACK_WEBHOOK_API_KEY", "")
 
 # ─── Language labels ───
 L = {

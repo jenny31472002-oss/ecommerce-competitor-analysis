@@ -13,6 +13,18 @@ from datetime import datetime
 from sklearn.preprocessing import MinMaxScaler
 import json, groq
 
+# ─── Safe secret getter for Render (no secrets.toml) ───
+def _get_secret(key: str, default: str = "") -> str:
+    """Try env var first, then st.secrets (which may fail without secrets.toml)."""
+    val = os.environ.get(key)
+    if val:
+        return val
+    try:
+        return st.secrets.get(key, default)
+    except Exception:
+        return default
+
+
 from company_profiles import PARENT_COMPANY, get_parent_brand, get_company_profile
 from company_analysis import (
     render_company_info, render_product_layout, render_technology,
@@ -315,7 +327,7 @@ If the user's requirements above are not empty, prioritize them and tailor the s
 """
 
     try:
-        api_key = os.environ.get("GROQ_API_KEY", st.secrets.get("GROQ_API_KEY", ""))
+        api_key = _get_secret("GROQ_API_KEY")
         if not api_key:
             raise ValueError("GROQ_API_KEY not configured")
         client = groq.Groq(api_key=api_key)
@@ -632,7 +644,7 @@ with st.sidebar:
 
     # Resolve API key: st.secrets → env var → session state
     saved_key = st.session_state.get("scrapingdog_key", "")
-    api_key = saved_key or os.environ.get("SCRAPINGDOG_API_KEY", st.secrets.get("SCRAPINGDOG_API_KEY", ""))
+    api_key = saved_key or _get_secret("SCRAPINGDOG_API_KEY")
 
     if not api_key:
         user_key = st.text_input("", placeholder="输入 Scrapingdog API Key",
