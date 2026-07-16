@@ -315,7 +315,7 @@ If the user's requirements above are not empty, prioritize them and tailor the s
 """
 
     try:
-        api_key = st.secrets.get("GROQ_API_KEY", os.environ.get("GROQ_API_KEY", ""))
+        api_key = os.environ.get("GROQ_API_KEY", st.secrets.get("GROQ_API_KEY", ""))
         if not api_key:
             raise ValueError("GROQ_API_KEY not configured")
         client = groq.Groq(api_key=api_key)
@@ -632,7 +632,7 @@ with st.sidebar:
 
     # Resolve API key: st.secrets → env var → session state
     saved_key = st.session_state.get("scrapingdog_key", "")
-    api_key = saved_key or st.secrets.get("SCRAPINGDOG_API_KEY", "") or os.environ.get("SCRAPINGDOG_API_KEY", "")
+    api_key = saved_key or os.environ.get("SCRAPINGDOG_API_KEY", st.secrets.get("SCRAPINGDOG_API_KEY", ""))
 
     if not api_key:
         user_key = st.text_input("", placeholder="输入 Scrapingdog API Key",
