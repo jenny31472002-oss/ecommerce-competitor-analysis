@@ -1,0 +1,5 @@
+product_name,date,positive_pct,neutral_pct,negative_pct,top_positive_keywords,top_negative_keywords,sample_review_count
+Google Pixel 8 Pro,2026-07-15,0,0,0,,,0
+OnePlus 12,2026-07-15,0,0,0,,,0
+Samsung Galaxy S24 Ultra,2026-07-15,37.5,50.0,12.5,"quality, great, nice, love, fantastic","issue, loud, bad, slow, defective",8
+iPhone 15 Pro Max,2026-07-15,87.5,12.5,0.0,"recommend, good, quality, perfect, impressive","issue, poor",8

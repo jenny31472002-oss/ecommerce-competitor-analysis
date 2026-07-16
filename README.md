@@ -1,149 +1,138 @@
-# E-commerce Competitor Strategy Dashboard
+# ⚡ GCC 竞品分析平台 v2.1
 
-## Project Overview
-This project is a comprehensive **E-commerce Competitor Strategy Dashboard** designed to assist businesses in analyzing competitor data, predicting trends, and generating actionable strategies to optimize pricing, promotions, and customer satisfaction. The dashboard integrates data scraping, machine learning, and large language models (LLMs) to provide meaningful insights.
-
-## Features
-
-### 1. **Data Collection**
-- Competitor pricing, discounts, and reviews are scraped daily from e-commerce platforms (e.g., Amazon) using BeautifulSoup.
-- The data is stored in two CSV files:
-  - `competitor_data.csv`: Contains product pricing, discounts, and dates.
-  - `reviews.csv`: Contains customer reviews for each product.
-
-### 2. **Sentiment Analysis**
-- Customer reviews are analyzed for sentiment using the Hugging Face Transformers library.
-- Sentiment results are visualized in a bar chart using Plotly.
-
-### 3. **Predictive Modeling**
-- A Random Forest Regressor model predicts discounts based on product prices.
-- An ARIMA model forecasts future discounts for the next five days.
-
-### 4. **Strategy Recommendations**
-- The dashboard leverages OpenAI's API to generate actionable strategies based on:
-  - Competitor data (current and predicted trends).
-  - Customer sentiment analysis.
-
-### 5. **Slack Integration**
-- Generated strategy recommendations are sent to a Slack channel for immediate access by stakeholders.
-
-### 6. **Interactive Dashboard**
-- Built with Streamlit, the dashboard allows users to:
-  - Select a product for analysis.
-  - View competitor data, predicted discounts, and sentiment analysis.
-  - Read detailed strategy recommendations.
+> **GCC (海湾阿拉伯国家合作委员会) 消费电子竞品分析平台**  
+> 面向安克创新中东海外营销团队的产品通用型竞品分析工具  
+> 数据源: Amazon.ae · 分析框架: 大厂 7 段式扩展版 · 三语支持: EN / AR / 中文
 
 ---
 
-## How It Works
+## 核心能力
 
-### **Data Scraping**
-- URLs for products are predefined and scraped using BeautifulSoup.
-- Functions extract product titles, prices, discounts, and customer reviews.
-
-### **Data Preprocessing**
-- Product prices and discounts are cleaned and converted to numerical formats.
-- Dates are parsed to ensure proper indexing for time-series forecasting.
-
-### **Machine Learning Models**
-- **Random Forest Regressor**: Predicts potential discounts based on price and historical discount data.
-- **ARIMA**: Forecasts future discounts for a specified number of days.
-
-### **Sentiment Analysis**
-- Hugging Face's `pipeline()` is used to analyze customer sentiment (Positive, Negative, Neutral).
-- Results are visualized as an interactive bar chart in the dashboard.
-
-### **LLM Integration**
-- OpenAI's API is utilized to generate strategy recommendations tailored to the selected product's data and sentiment trends.
+| 能力 | 说明 |
+|------|------|
+| **任意产品输入** | 输入产品名或 ASIN，自动识别品类 |
+| **三级竞品分类** | 🔴 核心竞品 / 🟢 标杆竞品 / 🟡 潜力竞品 |
+| **7 段式分析框架** | 对标看板 → Summary → 商业洞察 → 产品能力 → VoC → 差距分析 → 策略建议 |
+| **全维规格对比表** | 所有产品 × 全维度 HTML 对比表格，最优值绿色高亮 |
+| **评论情感分析** | 情感趋势、正负面关键词、满意度对比 |
+| **目标用户画像** | 年龄/性别/场景/痛点/期望 |
+| **AI 策略生成** | Groq LLM + 用户自定义需求输入 → 可执行策略 JSON |
+| **三语支持** | 🇬🇧 English / 🇸🇦 العربية / 🇨🇳 中文 |
 
 ---
 
-## Files in the Repository
+## 快速开始
 
-### 1. **Main Dashboard Code**
-- **`app.py`**: Main Streamlit app integrating data loading, visualization, sentiment analysis, forecasting, and strategy generation.
+### 安装
 
-### 2. **Scraper Code**
-- **`scraper.py`**: Scrapes competitor product data and reviews from e-commerce platforms and saves them as CSV files.
+```bash
+pip install -r requirements.txt
+```
 
-### 3. **Data Files**
-- **`competitor_data.csv`**: Contains scraped competitor data with fields:
-  - `product_name`, `price`, `discount`, `date`
-- **`reviews.csv`**: Contains customer reviews with fields:
-  - `product_name`, `reviews`
+### 配置 API Key
 
-### 4. **API Keys**
-- **`API_KEY.py`** (Not shared in the repository):
-  - Contains API keys for Groq API and Slack Webhook integration.
+```bash
+# .streamlit/secrets.toml
+GROQ_API_KEY = "gsk_your_groq_api_key"
+```
 
----
+### 启动
 
-## Installation and Setup
+```bash
+streamlit run app_demo.py
+```
 
-### Prerequisites
-- Python 3.8 or above
-- Libraries:
-  - `pandas`, `numpy`, `streamlit`, `plotly`, `requests`, `beautifulsoup4`,`selenium`, `scikit-learn`, `statsmodels`, `transformers`
-- API keys for:
-  - OpenAI (Groq API)
-  - Slack Webhook
-
-### Steps
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/ecommerce-strategy-dashboard.git
-   cd ecommerce-strategy-dashboard
-   ```
-2. Install required dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Add your API keys to `API_KEY.py`:
-   ```python
-   GROQ_API_KEY = "your-groq-api-key"
-   SLACK_WEBHOOK_API_KEY = "your-slack-webhook-key"
-   ```
-4. Run the scraper to collect competitor data:
-   ```bash
-   python scraper.py
-   ```
-5. Launch the dashboard:
-   ```bash
-   streamlit run app.py
-   ```
+访问 http://localhost:8501
 
 ---
 
-## Outputs
+## 项目结构
 
-### Dashboard
-- **Competitor Analysis**: View competitor pricing, discounts, and trends.
-- **Sentiment Analysis**: Interactive sentiment bar chart.
-- **Discount Forecasting**: Predicted discounts for the next 5 days.
-- **Strategy Recommendations**: AI-generated strategies for pricing, promotions, and customer satisfaction.
-
-### Slack Notifications
-- Automatically sends generated strategies to a specified Slack channel.
+```
+e-commerce-competitor-analysis/
+├── app_demo.py                 # 主 Demo（含 7 段分析 + AI 策略）
+├── requirements.txt            # Python 依赖
+├── docs/
+│   └── SPEC.md                 # 技术规格说明书 v2.1
+├── data/
+│   ├── earphone_competitor_data.csv
+│   ├── earphone_product_info.csv
+│   ├── earphone_reviews.csv
+│   ├── earphone_reviews_sentiment.csv
+│   ├── phone_competitor_data.csv
+│   ├── phone_product_info.csv
+│   ├── phone_reviews.csv
+│   └── phone_reviews_sentiment.csv
+└── .streamlit/
+    └── secrets.toml            # API Key 配置
+```
 
 ---
 
-## Future Enhancements
-- Expand data scraping to additional e-commerce platforms.
-- Integrate more advanced NLP models for nuanced sentiment analysis.
-- Incorporate real-time data updates and streaming.
+## 7 段式分析框架
+
+| 段落 | 内容 | 图表 |
+|------|------|------|
+| **Sec 0: 🏆 对标看板** | 产品头部卡片 + 全维规格对比表 + 对标总结 | HTML 卡片/表格 |
+| **Sec 1: 🎯 Summary** | 10 个 KPI 指标卡 + 4 段结构化洞察 | 指标卡 + markdown |
+| **Sec 2: 📊 商业洞察** | 定位气泡图 + 价格分布 + Listing 质量 + BSR 趋势 + 市场份额 | 5 个 Plotly 图表 |
+| **Sec 3: 🔬 产品能力** | 产品卡片 + 维度条形图网格 + 雷达图 + 用户画像 | N 个维条 + 雷达 |
+| **Sec 3.5: 🗣️ VoC** | 情感趋势 + 正负面关键词 + 满意度对比 | 折线图 + 分组柱状图 |
+| **Sec 4: 📋 差距分析** | SWOT 量化矩阵 + 优先级矩阵 + 差距雷达图 | 四宫格 + 雷达 |
+| **Sec 5: 🚀 策略建议** | 短/中/长期各 3 条策略（含预期效果/衡量指标） | 三列策略卡片 |
+| **Sec 6: 📎 附录** | 产品图片 + 评论抽样 + 情感汇总 + 数据来源 | 画廊 + 表格 |
 
 ---
 
-## Screenshots
+## AI 策略生成 Tab3
 
-<div style="display: flex; flex-wrap: wrap;">
-  <img src="./Screenshots/1.png" alt="Screenshot 1" width="400" style="margin: 10px;">
-  <img src="./Screenshots/2.png" alt="Screenshot 2" width="400" style="margin: 10px;">
-  <img src="./Screenshots/3.png" alt="Screenshot 3" width="400" style="margin: 10px;">
-  <img src="./Screenshots/4.png" alt="Screenshot 4" width="400" style="margin: 10px;">
-  <img src="./Screenshots/5.png" alt="Screenshot 5" width="400" style="margin: 10px;">
-  <img src="./Screenshots/6.png" alt="Screenshot 6" width="400" style="margin: 10px;">
-  <img src="./Screenshots/7.png" alt="Screenshot 7" width="400" style="margin: 10px;">
-</div>
+- **用户输入框**：输入自定义业务需求，AI 按需定制
+- **Groq LLM**：`llama-3.3-70b-versatile` 生成三段式策略
+- **降级方案**：API 不可用时自动切换数据驱动的规则策略
+- **每策略包含**：策略名称 → 执行步骤 → 预期效果 → 衡量指标 → 时间线
+- **风险评估**：高/中/低概率标识 + 缓解措施
 
+---
 
+## 品类适配
+
+| 品类 | 搜索关键词 | 特有维度 |
+|------|-----------|---------|
+| TWS 耳机 | earbuds, earphones, airpods, buds | battery_hours, anc_type, water_resistance, weight_g, connection |
+| 手机 | smartphone, phone, galaxy, iphone, pixel, oneplus | processor, ram, storage, camera, screen, battery, os, weight, waterproof |
+
+---
+
+## 技术栈
+
+- **前端**: Streamlit + Plotly + 自定义 CSS
+- **数据**: Pandas + NumPy + Scikit-learn
+- **AI**: Groq API (Llama 3.3 70B)
+- **语言**: Python 3.8+
+
+---
+
+## 数据说明
+
+- 当前使用**模拟数据**（示例产品：4 款耳机 + 4 款手机）
+- 生产版本将接入 Amazon.ae 实时数据 + Scrapy 爬虫
+- 情感数据为 13 周时间序列
+
+---
+
+## 视觉风格
+
+- 消费电子品牌浅色主题（#F5F7FA 背景 / #00BFA6 主色）
+- 卡片式布局，圆角 12px，轻微阴影
+- 阿拉伯语自动 RTL 适配
+- 三语切换按钮位于页面右上角
+
+---
+
+## 后续规划
+
+- [ ] Amazon.ae 爬虫 + 三级分类自动归类
+- [ ] FastAPI `/analysis/full` 后端端点
+- [ ] PDF / Excel 报告导出
+- [ ] Groq 策略增强（引用具体数据）
+- [ ] Docker 部署

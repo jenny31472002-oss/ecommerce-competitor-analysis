@@ -1,0 +1,5 @@
+product_name,date,positive_pct,neutral_pct,negative_pct,top_positive_keywords,top_negative_keywords,sample_review_count
+JMGO N1 Ultra,2026-07-15,0,0,0,,,0
+Nebula Mars 3,2026-07-15,100.0,0.0,0.0,"best, great, good, clear, easy",insufficient data,8
+Samsung Freestyle,2026-07-15,75.0,12.5,12.5,"good, clear, great, recommend, best",stopped,8
+Xiaomi Smart Projector 2,2026-07-15,0,0,0,,,0

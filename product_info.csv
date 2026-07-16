@@ -1,0 +1,5 @@
+product_name,rating,review_count,battery_hours,anc_type,water_resistance,weight_g,connection,target_user,release_date,seller,base_price_aed,tier,image_url
+Apple AirPods Pro 2,4.5,12345,30,自适应降噪,IPX4,47,Bluetooth 5.3,苹果生态用户,2022-09,Amazon AE,829,benchmark,https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SL1500_.jpg
+Samsung Galaxy Buds2 Pro,4.2,8210,29,智能降噪,IPX7,47,Bluetooth 5.3,安卓旗舰用户,2022-08,Samsung KSA,499,core,https://m.media-amazon.com/images/I/61BnF0GjN6L._AC_SL1500_.jpg
+Sony WH-1000XM5,4.7,5678,40,旗舰级降噪,无,250,Bluetooth 5.2,音质发烧友,2022-05,Sony ME,1499,benchmark,https://m.media-amazon.com/images/I/61fU4lYGFOL._AC_SL1500_.jpg
+Anker Soundcore Life P3,4.0,3456,35,混合降噪,IPX5,45,Bluetooth 5.2,性价比用户,2021-10,AnkerDirect,199,potential,https://m.media-amazon.com/images/I/61exkZsGnOL._AC_SL1500_.jpg

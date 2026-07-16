@@ -8,4 +8,5 @@ pandas
 numpy
 matplotlib
 requests
-torch 
+torch
+groq
